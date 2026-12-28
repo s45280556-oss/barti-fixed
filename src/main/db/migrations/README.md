@@ -1,0 +1,3 @@
+# Schema migrations
+
+`schema.js` is the bootstrap schema for the current release. Future schema changes should be added as monotonically numbered SQL files (`002-description.sql`, `003-description.sql`, ...), recorded in a `schema_migrations(version, applied_at)` table, and applied transactionally at startup before repositories are initialized. Never edit a migration that has shipped to customer databases. Back up the SQLite file before applying a migration. The current first release uses idempotent `CREATE TABLE IF NOT EXISTS` bootstrap statements; no post-release migrations have shipped yet.
